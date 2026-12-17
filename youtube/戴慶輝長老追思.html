@@ -614,6 +614,56 @@
 			color: var(--accent);
 		}
 
+		/* Memorial Video Card */
+		.memorial-video-card {
+			margin-top: 32px;
+			background-color: var(--surface);
+			border: 1px solid var(--border);
+			border-radius: var(--radius);
+			overflow: hidden;
+			box-shadow: var(--shadow-sm);
+		}
+
+		.memorial-video-head {
+			display: flex;
+			flex-wrap: wrap;
+			align-items: baseline;
+			justify-content: space-between;
+			gap: 8px 12px;
+			padding: 14px 18px;
+			border-bottom: 1px solid var(--border);
+			background-color: var(--bg-alt);
+		}
+
+		.memorial-video-title {
+			margin: 0;
+			font-family: "Noto Serif TC", serif;
+			font-size: 18px;
+			font-weight: 700;
+			color: var(--text);
+		}
+
+		.memorial-video-meta {
+			font-size: 13px;
+			color: var(--accent);
+			font-weight: 600;
+		}
+
+		.video-aspect-16x9 {
+			position: relative;
+			width: 100%;
+			padding-top: 56.25%;
+			background-color: #1B1917;
+		}
+
+		.video-aspect-16x9 iframe {
+			position: absolute;
+			inset: 0;
+			width: 100%;
+			height: 100%;
+			border: 0;
+		}
+
 		/* Slideshow */
 		.slideshow-shell {
 			background-color: var(--surface);
@@ -1031,7 +1081,11 @@
 				<div class="resource-groups">
 					<div>
 						<h2 class="resource-group-title">追思影音</h2>
-						<div class="resource-grid">
+						<div class="resource-grid" style="grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));">
+							<a class="resource-btn" href="https://www.youtube.com/watch?v=jbbctR3AXiw&list=PLitrVB1skbho5dhXP3RR_Lu-mflT_TM3T" target="_blank" rel="noopener noreferrer">
+								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+								<span>97歲冥誕紀念影片</span>
+							</a>
 							<a class="resource-btn" href="https://www.youtube.com/watch?v=2hvCWZ_qTG8&list=PLitrVB1skbho5dhXP3RR_Lu-mflT_TM3T" target="_blank" rel="noopener noreferrer">
 								<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
 								<span>追思影片</span>
@@ -1075,6 +1129,20 @@
 								<span>精選照片</span>
 							</a>
 						</div>
+					</div>
+				</div>
+
+				<div class="memorial-video-card">
+					<div class="memorial-video-head">
+						<h2 class="memorial-video-title">2026 冥誕紀念影片（97歲冥誕 · 3分鐘）</h2>
+						<span class="memorial-video-meta">1929.12.18 — 2026.12.18</span>
+					</div>
+					<div class="video-aspect-16x9">
+						<iframe id="yt-memorial-player"
+							src="https://www.youtube.com/embed/jbbctR3AXiw?enablejsapi=1&rel=0"
+							title="恩典隨我一世人｜故戴慶輝長老 97歲冥誕紀念"
+							allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+							allowfullscreen></iframe>
 					</div>
 				</div>
 			</section>
@@ -1596,6 +1664,28 @@
 			}
 
 			loadSlideshow();
+		})();
+
+		// YouTube IFrame API: 強制預設音量為 15%
+		(function () {
+			const tag = document.createElement('script');
+			tag.src = 'https://www.youtube.com/iframe_api';
+			const firstScript = document.getElementsByTagName('script')[0];
+			firstScript.parentNode.insertBefore(tag, firstScript);
+
+			window.onYouTubeIframeAPIReady = function () {
+				if (window.YT && window.YT.Player) {
+					new window.YT.Player('yt-memorial-player', {
+						events: {
+							onReady: function (e) {
+								if (typeof e.target.setVolume === 'function') {
+									e.target.setVolume(15);
+								}
+							}
+						}
+					});
+				}
+			};
 		})();
 	</script>
 </body>
